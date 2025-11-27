@@ -1,68 +1,54 @@
-import { useState } from 'react'
+import { useContext, useState } from "react";
+import { BooksContext } from "../../context/BooksContext";
 
-const SearchBar = ({ setBooks, originalBooks }) => {
-    const [query, setQuery] = useState('')
-    const [noResults, setNoResults] = useState(false)
+const SearchBar = () => {
+  const { originalBooks, setBooks } = useContext(BooksContext);
 
-    const handleSearch = (value) => {
-        const q = value.toLowerCase().trim()
+  const [query, setQuery] = useState("");
+  const [noResults, setNoResults] = useState(false);
 
-        if (q === '') {
-            setBooks(originalBooks)
-            setNoResults(false)
-            return
-        }
+  const onChangeQuery = (e) => {
+    const value = e.target.value;
+    setQuery(value);
 
-        const filtered = originalBooks.filter(book =>
-            book.title.toLowerCase().includes(q)
-        )
-
-        setBooks(filtered)
-        setNoResults(filtered.length === 0)
+    if (value === "") {
+      setBooks(originalBooks);
+      setNoResults(false);
     }
+  };
 
-    const onChangeQuery = (e) => {
-        const value = e.target.value
-        setQuery(value)
-        handleSearch(value)
-    }
+  const onSearchBook = () => {
+    const q = query.toLowerCase().trim();
 
-    const onSearchBook = () => {
-        handleSearch(query)
-    }
+    const filtered = originalBooks.filter((book) =>
+      book.title.toLowerCase().includes(q)
+    );
 
-    return (
-        <div className='container py-5'>
-            <div className='row'>
-                <div className='col'>
-                    <div className='d-flex gap-2'>
+    setBooks(filtered);
+    setNoResults(filtered.length === 0);
+  };
 
-                        <input
-                            onChange={onChangeQuery}
-                            placeholder='Cerca libro...'
-                            className='form-control'
-                            type='text'
-                            value={query}
-                        />
+  return (
+    <div className="searchbar-container d-flex gap-2">
+      <input
+        onChange={onChangeQuery}
+        placeholder="Cerca libro..."
+        className="form-control"
+        type="text"
+        value={query}
+      />
 
-                        <button
-                            onClick={onSearchBook}
-                            className='btn search-btn'
-                        >
-                            Cerca
-                        </button>
+      <button onClick={onSearchBook} className="btn search-btn">
+        Cerca
+      </button>
 
-                    </div>
+      {noResults && (
+        <p className="text-danger fs-6 mt-2">
+          Nessun libro trovato con: “{query}”
+        </p>
+      )}
+    </div>
+  );
+};
 
-                    {noResults && (
-                        <p className='text-danger mt-3 fs-5'>
-                            Nessun libro trovato con “{query}”
-                        </p>
-                    )}
-                </div>
-            </div>
-        </div>
-    )
-
-}
-export default SearchBar
+export default SearchBar;

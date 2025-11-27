@@ -6,7 +6,7 @@ const SingleComment = ({ comment, handleDelete, handleUpdate }) => {
   const [editRate, setEditRate] = useState(comment.rate);
 
   return (
-    <div className="single-comment p-2 mb-2 border rounded bg-white">
+    <div className="single-comment p-2 mb-2 border rounded">
   
       {isEditing ? (
         <>

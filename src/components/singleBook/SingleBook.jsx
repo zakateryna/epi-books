@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import Card from "react-bootstrap/Card";
-import Button from "react-bootstrap/Button";
 import "./style.css";
 import CommentArea from "./commentArea/CommentArea";
 
 const SingleBook = ({ book }) => {
+
   const [isSelected, setIsSelected] = useState(false);
 
   return (
@@ -14,22 +14,37 @@ const SingleBook = ({ book }) => {
         className={isSelected ? "card-selected fixed-card" : "fixed-card"}
         style={{ cursor: "pointer" }}
       >
-        <Card.Img
-          variant="top"
-          src={book.img}
-          style={{ height: "250px", objectFit: "cover" }}
-        />
+
+        <div
+          className="bookmark-tag"
+          onClick={() => setIsSelected(!isSelected)}
+        >
+          Apri
+        </div>
+
+        <div className="book-img-wrapper">
+          <Card.Img
+            variant="top"
+            src={book.img}
+            className="book-img"
+          />
+        </div>
 
         <Card.Body className="card-body-flex">
-          <Card.Title className="card-title-limit">{book.title}</Card.Title>
-          <Card.Text>{book.category}</Card.Text>
-          <Card.Text>{book.price} €</Card.Text>
+          <Card.Title className="card-title-limit fw-bold">{book.title}</Card.Title>
 
-          <Button variant="none" className="bookmark-btn mt-auto">
-            Apri
-          </Button>
+          <Card.Text className="asin-tag">
+            id: {book.asin}
+          </Card.Text>
+
+          <Card.Text>{book.category}</Card.Text>
+
+          <Card.Text className="fw-bold">{book.price} €</Card.Text>
+
         </Card.Body>
       </Card>
+
+
 
       {isSelected && <CommentArea book={book} />}
     </div>

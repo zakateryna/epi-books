@@ -1,0 +1,16 @@
+.search-input {
+  background-color: #3a2416;      
+  border: 2px solid #f3f3e9;     
+  color: #f3f3e9;
+}
+
+.search-input::placeholder {
+  color: #f3f3e9a0;
+}
+
+.search-btn {
+  background-color: #f3f3e9;
+  color: #3a2416;
+  font-weight: 600;
+  border: none;
+}

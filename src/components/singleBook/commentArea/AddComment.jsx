@@ -1,6 +1,14 @@
-const AddComment = ({ newComment, setNewComment, newRate, setNewRate, handleSubmit }) => {
+const AddComment = ({ newComment, setNewComment, newRate, setNewRate, newEmail, setNewEmail, handleSubmit }) => {
   return (
     <div className="mt-3">
+
+      <input
+        type="email"
+        className="form-control mb-2"
+        placeholder="La tua email…"
+        value={newEmail}
+        onChange={(e) => setNewEmail(e.target.value)}
+      />
 
       <select
         className="form-select mb-2"
@@ -23,13 +31,14 @@ const AddComment = ({ newComment, setNewComment, newRate, setNewRate, handleSubm
         onChange={(e) => setNewComment(e.target.value)}
       />
 
-
       <button
+        type="button"
         className="btn btn-primary mt-2"
         onClick={handleSubmit}
       >
         Invia recensione
       </button>
+
     </div>
   );
 };
