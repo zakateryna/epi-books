@@ -1,52 +1,61 @@
-import React, { useState } from "react";
 import Card from "react-bootstrap/Card";
-import "./style.css";
-import CommentArea from "./commentArea/CommentArea";
+import { Link, useNavigate } from "react-router-dom";
 
-const SingleBook = ({ book }) => {
-
-  const [isSelected, setIsSelected] = useState(false);
+const SingleBook = ({ book, selected, setSelected, clickable }) => {
+  const isActive = selected === book.asin;
+  const navigate = useNavigate();
 
   return (
-    <div className="col-12 col-md-4 col-lg-3 mb-4">
-      <Card
-        onClick={() => setIsSelected(!isSelected)}
-        className={isSelected ? "card-selected fixed-card" : "fixed-card"}
-        style={{ cursor: "pointer" }}
+    <div
+      data-testid="book-card"
+      className="col-12 col-sm-6 col-md-4 mb-4"
+    >
+      <Link
+        to={`/book/${book.asin}`}
+        style={{ textDecoration: "none", color: "inherit" }}
       >
-
-        <div
-          className="bookmark-tag"
-          onClick={() => setIsSelected(!isSelected)}
+        <Card
+          data-testid="book-inner-card"
+          className={isActive ? "card-selected fixed-card" : "fixed-card"}
+          style={{ cursor: clickable ? "pointer" : "default" }}
+          onClick={(e) => {
+            if (!clickable) return;
+            setSelected(book.asin);
+          }}
         >
-          Apri
-        </div>
+          <div
+            className="bookmark-tag"
+            onClick={(e) => {
+              e.preventDefault();    
+              e.stopPropagation();   
+              navigate(`/details/${book.asin}`);
+            }}
+            style={{ cursor: "pointer" }}
+          >
+            Click
+          </div>
 
-        <div className="book-img-wrapper">
-          <Card.Img
-            variant="top"
-            src={book.img}
-            className="book-img"
-          />
-        </div>
+          <div className="book-img-wrapper">
+            <Card.Img
+              variant="top"
+              src={book.img}
+              className="book-img"
+            />
+          </div>
 
-        <Card.Body className="card-body-flex">
-          <Card.Title className="card-title-limit fw-bold">{book.title}</Card.Title>
+          <Card.Body className="card-body-flex">
+            <Card.Title className="fw-bold card-title-limit">
+              {book.title}
+            </Card.Title>
 
-          <Card.Text className="asin-tag">
-            id: {book.asin}
-          </Card.Text>
+            <Card.Text className="id-book">ID: {book.asin}</Card.Text>
 
-          <Card.Text>{book.category}</Card.Text>
+            <Card.Text>{book.category}</Card.Text>
 
-          <Card.Text className="fw-bold">{book.price} €</Card.Text>
-
-        </Card.Body>
-      </Card>
-
-
-
-      {isSelected && <CommentArea book={book} />}
+            <Card.Text className="fw-bold">{book.price} €</Card.Text>
+          </Card.Body>
+        </Card>
+      </Link>
     </div>
   );
 };

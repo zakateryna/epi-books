@@ -1,52 +1,62 @@
 import { useContext, useState } from "react";
 import { BooksContext } from "../../context/BooksContext";
 
-const SearchBar = () => {
+const SearchBar = ({ resetSelected, onSearchError }) => {
   const { originalBooks, setBooks } = useContext(BooksContext);
 
   const [query, setQuery] = useState("");
-  const [noResults, setNoResults] = useState(false);
-
-  const onChangeQuery = (e) => {
-    const value = e.target.value;
-    setQuery(value);
-
-    if (value === "") {
-      setBooks(originalBooks);
-      setNoResults(false);
-    }
-  };
 
   const onSearchBook = () => {
     const q = query.toLowerCase().trim();
+
+    if (!q) {
+      setBooks(originalBooks);
+      resetSelected?.();
+      onSearchError?.(false, "");
+      return;
+    }
 
     const filtered = originalBooks.filter((book) =>
       book.title.toLowerCase().includes(q)
     );
 
     setBooks(filtered);
-    setNoResults(filtered.length === 0);
+
+    resetSelected?.();
+    onSearchError?.(filtered.length === 0, q);
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") {
+      onSearchBook();
+    }
   };
 
   return (
-    <div className="searchbar-container d-flex gap-2">
-      <input
-        onChange={onChangeQuery}
-        placeholder="Cerca libro..."
-        className="form-control"
-        type="text"
-        value={query}
-      />
+    <div className="searchbar-wrapper">
+      <div className="searchbar-container">
 
-      <button onClick={onSearchBook} className="btn search-btn">
-        Cerca
-      </button>
+        <input
+          data-testid="nav-search"
+          placeholder="Search book..."
+          className="form-control search-input"
+          type="text"
+          value={query}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            onSearchError?.(false, "");
+          }}
+          onKeyDown={handleKeyDown}
+        />
 
-      {noResults && (
-        <p className="text-danger fs-6 mt-2">
-          Nessun libro trovato con: “{query}”
-        </p>
-      )}
+        <button
+          onClick={onSearchBook}
+          className="btn search-btn"
+        >
+          Search
+        </button>
+
+      </div>
     </div>
   );
 };

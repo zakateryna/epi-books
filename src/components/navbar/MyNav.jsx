@@ -3,58 +3,112 @@ import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import logo from "./logo.png";
 import SearchBar from "../searchBar/SearchBar";
-import "./style.css";
 
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { BooksContext } from "../../context/BooksContext";
 import { BsLightbulb, BsLightbulbFill } from "react-icons/bs";
+import { NavLink } from "react-router-dom";
 
-const MyNav = () => {
-
- 
+const MyNav = ({ resetSelected, onSearchError }) => {
   const { theme, toggleTheme } = useContext(BooksContext);
 
+
+  const [navMessage, setNavMessage] = useState("");
+
+
+  const triggerNotFound = () => {
+    setNavMessage("Page not found");
+
+
+    setTimeout(() => {
+      setNavMessage("");
+    }, 2000);
+  };
+
   return (
-    <Navbar className={`my-navbar ${theme}`} variant="dark" expand="lg">
-      <Container>
+    <>
+      <Navbar className={`my-navbar ${theme}`} variant="dark" expand="lg">
+        <Container>
 
-        <Navbar.Brand href="#">
-          <img
-            src={logo}
-            alt="EpiBooks logo"
-            style={{
-              height: "50px",
-              marginRight: "10px",
-              userSelect: "none"
-            }}
-          />
-        </Navbar.Brand>
 
-        <Navbar.Toggle aria-controls="basic-navbar-nav" />
+          <Navbar.Brand as={NavLink} to="/">
+            <img
+              src={logo}
+              alt="EpiBooks logo"
+              style={{
+                height: "50px",
+                marginRight: "10px",
+                userSelect: "none",
+              }}
+            />
+          </Navbar.Brand>
 
-        <Navbar.Collapse id="basic-navbar-nav">
+          <div className="d-flex align-items-center d-lg-none">
+            <Navbar.Toggle aria-controls="basic-navbar-nav" />
 
-          <Nav className="me-auto">
-            <Nav.Link href="#" className="nav-big">Home</Nav.Link>
-            <Nav.Link href="#" className="nav-big">About</Nav.Link>
-            <Nav.Link href="#" className="nav-big">Browse</Nav.Link>
-          </Nav>
+            <button className="lamp-button ms-2" onClick={toggleTheme}>
+              {theme === "chalkboard" ? (
+                <BsLightbulb size={22} />
+              ) : (
+                <BsLightbulbFill size={22} />
+              )}
+            </button>
+          </div>
 
-      
-          <SearchBar />
+          <Navbar.Collapse id="basic-navbar-nav">
 
-    
-          <button className="lamp-button ms-3" onClick={toggleTheme}>
-            {theme === "chalkboard"
-              ? <BsLightbulb size={22} />
-              : <BsLightbulbFill size={22} />}
-          </button>
+            <Nav className="me-auto">
 
-        </Navbar.Collapse>
+              <Nav.Link as={NavLink} to="/" className="nav-big">
+                Home
+              </Nav.Link>
 
-      </Container>
-    </Navbar>
+              <Nav.Link
+                className="nav-big"
+                onClick={triggerNotFound}
+                style={{ cursor: "pointer" }}
+              >
+                About
+              </Nav.Link>
+
+              <Nav.Link
+                className="nav-big"
+                onClick={triggerNotFound}
+                style={{ cursor: "pointer" }}
+              >
+                Browse
+              </Nav.Link>
+
+            </Nav>
+
+            <SearchBar
+              resetSelected={resetSelected}
+              onSearchError={onSearchError}
+            />
+
+            <div className="d-none d-lg-block">
+              <button className="lamp-button ms-3" onClick={toggleTheme}>
+                {theme === "chalkboard" ? (
+                  <BsLightbulb size={22} />
+                ) : (
+                  <BsLightbulbFill size={22} />
+                )}
+              </button>
+            </div>
+
+          </Navbar.Collapse>
+
+        </Container>
+      </Navbar>
+
+      {navMessage && (
+        <div className="text-center mt-2 text-danger fw-bold">
+          {navMessage}
+        </div>
+      )}
+    </>
   );
 };
 
 export default MyNav;
+

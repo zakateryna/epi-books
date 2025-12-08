@@ -3,10 +3,10 @@ import SingleComment from "./SingleComment";
 const CommentList = ({ comments, handleDelete, handleUpdate }) => {
   return (
     <div className="mt-3">
-      {comments.map(comment => (
+      {comments.map((c) => (
         <SingleComment
-          key={comment._id}
-          comment={comment}
+          key={c._id}
+          comment={c}
           handleDelete={handleDelete}
           handleUpdate={handleUpdate}
         />

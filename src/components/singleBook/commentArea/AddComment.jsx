@@ -1,45 +1,68 @@
-const AddComment = ({ newComment, setNewComment, newRate, setNewRate, newEmail, setNewEmail, handleSubmit }) => {
+const AddComment = ({
+  asin,
+  newComment,
+  setNewComment,
+  newRate,
+  setNewRate,
+  newEmail,
+  setNewEmail,
+  handleSubmit,
+}) => {
+  const onSubmit = (e) => {
+    e.preventDefault();
+    handleSubmit(); 
+  };
+
   return (
-    <div className="mt-3">
+    <form onSubmit={onSubmit} className="mt-3">
 
-      <input
-        type="email"
-        className="form-control mb-2"
-        placeholder="La tua email…"
-        value={newEmail}
-        onChange={(e) => setNewEmail(e.target.value)}
-      />
+      <div className="mb-3">
+        <label className="form-label fw-bold">Email</label>
+        <input
+          type="email"
+          className="form-control"
+          value={newEmail}
+          onChange={(e) => setNewEmail(e.target.value)}
+          placeholder="Your email..."
+          required
+        />
+      </div>
 
-      <select
-        className="form-select mb-2"
-        value={newRate}
-        onChange={(e) => setNewRate(e.target.value)}
-      >
-        <option value="">Vota il libro...</option>
-        <option value="1">⭐ 1</option>
-        <option value="2">⭐⭐ 2</option>
-        <option value="3">⭐⭐⭐ 3</option>
-        <option value="4">⭐⭐⭐⭐ 4</option>
-        <option value="5">⭐⭐⭐⭐⭐ 5</option>
-      </select>
+      <div className="mb-3">
+        <label className="form-label fw-bold">Rate</label>
+        <select
+          className="form-select"
+          value={newRate}
+          onChange={(e) => setNewRate(e.target.value)}
+          required
+        >
+          <option value="">Choose your rate</option>
+          <option value="1">⭐ 1</option>
+          <option value="2">⭐ 2</option>
+          <option value="3">⭐ 3</option>
+          <option value="4">⭐ 4</option>
+          <option value="5">⭐ 5</option>
+        </select>
+      </div>
 
-      <textarea
-        className="form-control"
-        rows="3"
-        placeholder="Scrivi una recensione…"
-        value={newComment}
-        onChange={(e) => setNewComment(e.target.value)}
-      />
+      <div className="mb-3">
+        <label className="form-label fw-bold">Write a comment</label>
+        <textarea
+          className="form-control"
+          rows={3}
+          value={newComment}
+          onChange={(e) => setNewComment(e.target.value)}
+          placeholder="Write your comment..."
+          required
+        ></textarea>
+      </div>
 
-      <button
-        type="button"
-        className="btn btn-primary mt-2"
-        onClick={handleSubmit}
-      >
-        Invia recensione
+      <input type="hidden" name="elementId" value={asin} />
+
+      <button type="submit" className="btn-send w-100 mt-2">
+        Send
       </button>
-
-    </div>
+    </form>
   );
 };
 

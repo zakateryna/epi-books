@@ -3,22 +3,89 @@ import CommentList from "./CommentList";
 import AddComment from "./AddComment";
 import { BooksContext } from "../../../context/BooksContext";
 
-const CommentArea = ({ book }) => {
+const CommentArea = ({ asin }) => {
   const [comments, setComments] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+
   const [newComment, setNewComment] = useState("");
   const [newRate, setNewRate] = useState("");
-
-  const { theme } = useContext(BooksContext); 
   const [newEmail, setNewEmail] = useState("");
 
-  const TOKEN =
-    "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTAzNDNlNTQ3YmY1ZTAwMTUxYzk1MGYiLCJpYXQiOjE3NjM5MjA1NDQsImV4cCI6MTc2NTEzMDE0NH0.GvwvHDS6k6jOCmLMeA8W_MM0R1FG63YE2_xDHIgrXoQ";
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const { theme, books } = useContext(BooksContext);
+  const selectedBook = books.find((b) => b.asin === asin);
+
+const TOKEN = "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTAzNDNlNTQ3YmY1ZTAwMTUxYzk1MGYiLCJpYXQiOjE3NjUyMDc5NTQsImV4cCI6MTc2NjQxNzU1NH0.qrHcZTJaBE8LiAaWmnSHAtz-dVhIAO_HLBgJqHblejA";
+
+  useEffect(() => {
+    if (!asin) return;
+
+    const fetchComments = async () => {
+      setLoading(true);
+      setError("");
+
+      try {
+        const response = await fetch(
+          `https://striveschool-api.herokuapp.com/api/comments/${asin}`,
+          { headers: { Authorization: TOKEN } }
+        );
+
+        if (!response.ok) throw new Error("Error loading comments");
+
+        const data = await response.json();
+        setComments(data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchComments();
+  }, [asin]);
+
+  const handleSubmit = async () => {
+    const commentObj = {
+      comment: newComment,
+      rate: newRate,
+      elementId: asin,
+      author: newEmail,
+    };
+
+    try {
+      const res = await fetch(
+        "https://striveschool-api.herokuapp.com/api/comments/",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: TOKEN,
+          },
+          body: JSON.stringify(commentObj),
+        }
+      );
+
+      if (!res.ok) throw new Error("Error sending comment");
+
+      const refreshed = await fetch(
+        `https://striveschool-api.herokuapp.com/api/comments/${asin}`,
+        { headers: { Authorization: TOKEN } }
+      ).then((r) => r.json());
+
+      setComments(refreshed);
+
+      setNewComment("");
+      setNewRate("");
+      setNewEmail("");
+    } catch (err) {
+      setError(err.message);
+    }
+  };
 
   const handleDelete = async (commentId) => {
     try {
-      const response = await fetch(
+      const res = await fetch(
         `https://striveschool-api.herokuapp.com/api/comments/${commentId}`,
         {
           method: "DELETE",
@@ -26,17 +93,22 @@ const CommentArea = ({ book }) => {
         }
       );
 
-      if (!response.ok) throw new Error("Errore durante l'eliminazione");
+      if (!res.ok) throw new Error("Error deleting comment");
 
-      setComments((prev) => prev.filter((c) => c._id !== commentId));
-    } catch (error) {
-      setError(error.message);
+      const refreshed = await fetch(
+        `https://striveschool-api.herokuapp.com/api/comments/${asin}`,
+        { headers: { Authorization: TOKEN } }
+      ).then((r) => r.json());
+
+      setComments(refreshed);
+    } catch (err) {
+      setError(err.message);
     }
   };
 
-  const handleUpdate = async (commentId, updatedText, updatedRate) => {
+  const handleUpdate = async (commentId, newText, newRate) => {
     try {
-      const response = await fetch(
+      const res = await fetch(
         `https://striveschool-api.herokuapp.com/api/comments/${commentId}`,
         {
           method: "PUT",
@@ -45,94 +117,28 @@ const CommentArea = ({ book }) => {
             Authorization: TOKEN,
           },
           body: JSON.stringify({
-            comment: updatedText,
-            rate: updatedRate,
-            elementId: book.asin,
+            comment: newText,
+            rate: newRate,
           }),
         }
       );
 
-      if (!response.ok) throw new Error("Errore durante la modifica");
+      if (!res.ok) throw new Error("Error updating comment");
 
-      const updatedComment = await response.json();
+      const refreshed = await fetch(
+        `https://striveschool-api.herokuapp.com/api/comments/${asin}`,
+        { headers: { Authorization: TOKEN } }
+      ).then((r) => r.json());
 
-      setComments((prev) =>
-        prev.map((c) => (c._id === commentId ? updatedComment : c))
-      );
-    } catch (error) {
-      setError(error.message);
+      setComments(refreshed);
+    } catch (err) {
+      setError(err.message);
     }
   };
 
-  useEffect(() => {
-    if (!book) return;
-
-    const fetchComments = async () => {
-      setLoading(true);
-      setError("");
-
-      try {
-        const response = await fetch(
-          `https://striveschool-api.herokuapp.com/api/books/${book.asin}/comments/`,
-          {
-            headers: { Authorization: TOKEN },
-          }
-        );
-
-        if (!response.ok)
-          throw new Error("Errore nel caricamento dei commenti");
-
-        const data = await response.json();
-        setComments(data);
-      } catch (error) {
-        setError(error.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchComments();
-  }, [book]);
-
-  const handleSubmit = async () => {
-  if (!newComment.trim() || !newRate || !newEmail.trim()) return;
-
-  const commentObj = {
-    comment: newComment,
-    rate: newRate,
-    elementId: book.asin,
-    author: newEmail
-  };
-
-  try {
-    const response = await fetch(
-      "https://striveschool-api.herokuapp.com/api/comments/",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: TOKEN,
-        },
-        body: JSON.stringify(commentObj),
-      }
-    );
-
-    if (!response.ok) throw new Error("Errore nell'invio del commento");
-
-    const savedComment = await response.json();
-
-    setComments(prev => [...prev, savedComment]);
-
-    // Reset
-    setNewComment("");
-    setNewRate("");
-    setNewEmail("");
-
-  } catch (error) {
-    setError(error.message);
+  if (!asin) {
+    return <p className="select-hint">Select a book to view comments</p>;
   }
-};
-
 
   return (
     <div
@@ -142,14 +148,10 @@ const CommentArea = ({ book }) => {
           : "comment-area-dark p-3 mt-3 border rounded"
       }
     >
-      <h5>Recensioni per "{book.title}"</h5>
+      <span className="fw-bold">{selectedBook?.title}</span>
 
-      {loading && <p>Caricamento recensioni…</p>}
+      {loading && <p>Loading…</p>}
       {error && <p className="text-danger">{error}</p>}
-
-      {!loading && !error && comments.length === 0 && (
-        <p>Nessuna recensione presente.</p>
-      )}
 
       <CommentList
         comments={comments}
@@ -157,15 +159,16 @@ const CommentArea = ({ book }) => {
         handleUpdate={handleUpdate}
       />
 
-   <AddComment
-  newComment={newComment}
-  setNewComment={setNewComment}
-  newRate={newRate}
-  setNewRate={setNewRate}
-  newEmail={newEmail}
-  setNewEmail={setNewEmail}
-  handleSubmit={handleSubmit}
-/>
+      <AddComment
+        asin={asin}
+        newComment={newComment}
+        setNewComment={setNewComment}
+        newRate={newRate}
+        setNewRate={setNewRate}
+        newEmail={newEmail}
+        setNewEmail={setNewEmail}
+        handleSubmit={handleSubmit}
+      />
     </div>
   );
 };

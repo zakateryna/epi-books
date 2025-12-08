@@ -1,0 +1,827 @@
+/* ==========================================================/* ============================
+   GLOBAL NAVBAR TOGGLER STYLES
+   ============================ */
+
+/* Base reset */
+.navbar-toggler {
+  border: none !important;
+  padding: 6px 8px;
+  box-shadow: none !important;
+}
+
+.navbar-toggler:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.navbar-toggler-icon {
+  background-size: 28px;
+  width: 28px;
+  height: 28px;
+  transition: filter 0.25s ease;
+}
+
+/* ----------------------------
+   TEMA CHALKBOARD → ICONA ORO
+   ---------------------------- */
+.chalkboard .navbar-toggler-icon {
+  filter: brightness(0) saturate(100%) 
+          invert(73%) sepia(56%) saturate(627%)
+          hue-rotate(6deg) brightness(92%) contrast(92%);
+}
+
+.chalkboard .navbar-toggler:hover .navbar-toggler-icon {
+  filter: brightness(0) saturate(100%) 
+          invert(78%) sepia(68%) saturate(900%)
+          hue-rotate(10deg) brightness(110%) contrast(95%);
+}
+
+/* ----------------------------
+   TEMA DARK → COLORE UNIFORME
+   ---------------------------- */
+.libraryDark .navbar-toggler-icon {
+  filter: brightness(180%) grayscale(100%) contrast(80%);
+}
+
+.navbar-toggler:active {
+  transform: scale(0.92);
+}
+
+/*
+   BUTTONS
+   ========================================================== */
+
+.search-btn,
+.btn-send {
+  background-color: #2b2b2b;
+  color: #f5e9dc;
+  border: 2px solid #d8d8d8;
+  padding: 6px 18px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.search-btn:hover,
+.btn-send:hover {
+  background-color: #363636;
+  border-color: #8d8d8d;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.search-btn:active,
+.btn-send:active {
+  transform: scale(0.97);
+}
+
+
+/* ==========================================================
+   NAVBAR
+   ========================================================== */
+
+.nav-big {
+  font-size: 1.25rem;
+  font-weight: 600;
+  padding: 0 20px;
+  color: #f3f3e9 !important;
+}
+
+.nav-big:hover {
+  color: #ffffff !important;
+  transform: scale(1.05);
+  transition: 0.15s ease-in-out;
+}
+
+.navbar-toggler{
+  color:rgb(225, 182, 80);
+}
+
+
+.lamp-button {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  transition: transform .2s ease;
+}
+
+.lamp-button:hover {
+  transform: scale(1.15);
+}
+
+
+
+/* ==========================================================
+   THEME — NEO-RETRO BOOKSTORE (chiaro)
+   ========================================================== */
+
+.chalkboard {
+  background-color: #f4eee9;   
+  color: #3a2418;            
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Navbar */
+.chalkboard .nav-big {
+  color: #6a1f2b !important;
+  font-family: "Merriweather", serif;
+  letter-spacing: 0.5px;
+}
+
+.chalkboard .nav-big:hover {
+  color: #d4a373 !important;
+  transform: translateY(-1px);
+}
+
+/* Search Input */
+.chalkboard .search-input {
+  background-color: #e8dbc8;
+  border: 2px solid #d4a373;
+  color: #3a2418;
+  border-radius: 8px;
+  padding: 6px 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chalkboard .search-input::placeholder {
+  color: #a7886d;
+}
+
+.chalkboard .search-input:focus {
+  outline: none;
+  border-color: #6a1f2b;
+  box-shadow: 0 0 6px rgba(106, 31, 43, 0.35);
+}
+
+/* Search Button */
+.chalkboard .search-btn {
+  background-color: #6a1f2b;
+  color: #f4eee9;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 0 18px;
+  border: 2px solid #6a1f2b;
+  transition: 0.2s ease;
+}
+
+.chalkboard .search-btn:hover {
+  background-color: #8c2b3b;
+  border-color: #6a1f2b;
+  transform: translateY(-1px);
+}
+
+.chalkboard .search-btn:active {
+  transform: scale(0.95);
+}
+
+/* Search error */
+.chalkboard .search-error,
+.chalkboard .search-error-large {
+  color: #b02c3a;
+}
+
+/* Card base */
+.chalkboard .fixed-card {
+  background-color: #e8dbc8;
+  border-color: #e8dbc8;
+  border-radius: 12px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.chalkboard .fixed-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 26px rgba(0,0,0,0.22);
+}
+
+/* Card selected */
+.chalkboard .card-selected {
+  border: 3px solid #6a1f2b !important;
+  box-shadow: 0 0 12px rgba(106, 31, 43, 0.35) !important;
+}
+
+/* ASIN tag */
+.chalkboard .asin-tag {
+  background-color: #6a1f2b;
+  color: #f4eee9;
+}
+
+/* Bookmark tag */
+.chalkboard .bookmark-tag {
+  background-color: #6a1f2b;
+  color: #f4eee9;
+}
+
+.chalkboard .bookmark-tag::after {
+  border-top-color: #6a1f2b;
+}
+
+/* Image wrapper */
+.chalkboard .book-img-wrapper {
+  background-color: #fdfaf7;
+}
+
+/* Title / headings */
+.chalkboard h1,
+.chalkboard h2,
+.chalkboard h3,
+.chalkboard .chalk-title {
+  font-family: "Merriweather", serif;
+  color: #6a1f2b;
+  text-shadow: none;
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+}
+
+/* Select hint */
+.chalkboard .select-hint {
+  color: #6a1f2b;
+  background: #f0e7e0;
+  border-radius: 10px;
+  padding: 14px;
+  font-family: "Merriweather", serif;
+  font-size: 1.2rem;
+  opacity: 0.9;
+  letter-spacing: 0.5px;
+}
+
+/* Footer */
+.chalkboard .epi-footer {
+  background-color: #6a1f2b;
+  color: #f4eee9;
+  border-top: 5px solid #d4a373;
+}
+
+.chalkboard .epi-footer p {
+  font-family: "Merriweather", serif;
+  font-size: 1rem;
+}
+
+
+/* ==========================================================
+   THEMES
+   ========================================================== */
+
+
+.libraryDark {
+  background-color: #1b1b1b;
+  color: #e4e4e4;
+}
+
+
+/* ==========================================================
+   COMMENT AREA
+   ========================================================== */
+
+
+.comment-area-dark {
+  background-color: #1a1a1a;
+  color: #eaeaea;
+  border: 1px solid #444;
+}
+
+.comment-area-dark .single-comment {
+  background-color: #242424;
+  border: 1px solid #555;
+  color: #eaeaea;
+}
+
+.comment-area-dark .single-comment strong {
+  color: #fff;
+}
+
+.comment-area-dark .single-comment p {
+  color: #ddd;
+}
+
+.comment-area-dark .single-comment .text-warning {
+  color: #ffcf5c !important;
+}
+
+.comment-area-dark .single-comment button {
+  background-color: transparent;
+  border-color: #888;
+  color: #eee;
+}
+
+.comment-area-dark .single-comment button:hover {
+  background-color: #555;
+  color: #fff;
+}
+
+.comment-area-dark textarea,
+.comment-area-dark select {
+  background-color: #333;
+  border-color: #555;
+  color: #eee;
+}
+
+.comment-area-dark textarea::placeholder {
+  color: #bbb;
+}
+
+/* ==========================================================
+   COMMENT AREA — NEO-RETRO BOOKSTORE 
+   ========================================================== */
+
+
+.chalkboard .comment-area-light,
+.chalkboard .comment-area-element {
+  background-color: #f4eee9;       
+  color: #3a2418;                  
+  border: 1px solid #d4a373;      
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+/* Singolo commento */
+.chalkboard .single-comment {
+  background-color: #fffaf4;       
+  border: 1px solid #e0c9b8;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chalkboard .single-comment:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.14);
+}
+
+/* Nome autore */
+.chalkboard .single-comment strong {
+  color: #6a1f2b;                  
+  font-family: "Merriweather", serif;
+  font-size: 1rem;
+}
+
+/* Testo del commento */
+.chalkboard .single-comment p {
+  color: #3a2418;                  
+  font-size: 0.95rem;
+}
+
+/* Rating */
+.chalkboard .single-comment .text-warning {
+  color: #d4a373 !important;       
+}
+
+/* Bottone delete/edit */
+.chalkboard .single-comment button {
+  background-color: #e8dbc8;
+  color: #6a1f2b;
+  border: 1px solid #d4a373;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.chalkboard .single-comment button:hover {
+  background-color: #d4a373;
+  color: #fdfaf7;
+}
+
+/* Textarea */
+.chalkboard textarea {
+  background-color: #fdfaf7;
+  border: 2px solid #d4a373;
+  border-radius: 8px;
+  color: #3a2418;
+  padding: 10px;
+  resize: vertical;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chalkboard textarea:focus {
+  border-color: #6a1f2b;
+  box-shadow: 0 0 6px rgba(106, 31, 43, 0.3);
+  outline: none;
+}
+
+.chalkboard textarea::placeholder {
+  color: #b89c86;
+}
+
+/* Select rating */
+.chalkboard select {
+  background-color: #fdfaf7;
+  border: 2px solid #d4a373;
+  border-radius: 8px;
+  color: #3a2418;
+  padding: 6px 8px;
+  transition: 0.2s ease;
+}
+
+.chalkboard select:focus {
+  border-color: #6a1f2b;
+  box-shadow: 0 0 6px rgba(106, 31, 43, 0.3);
+  outline: none;
+}
+
+
+/* ==========================================================
+   SELECT HINT
+   ========================================================== */
+
+.select-hint {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #c44b4b;
+  text-align: center;
+  opacity: 0.95;
+  padding: 12px 0;
+  margin-top: 20px;
+  border-radius: 8px;
+  animation: hintPulse 2.2s ease-in-out infinite;
+  letter-spacing: 0.3px;
+}
+
+
+/* ==========================================================
+   CHALK EFFECT
+   ========================================================== */
+
+.chalk-title,
+.select-hint {
+  font-family: "Schoolbell", cursive;
+  font-size: 50px;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.15) 0px,
+    rgba(255, 255, 255, 0.15) 2px,
+    rgba(255, 255, 255, 0.05) 3px,
+    rgba(255, 255, 255, 0) 4px
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  text-shadow:
+    0px 0px 2px rgba(255, 255, 255, 0.4),
+    1px 1px 3px rgba(0,0,0,0.4),
+    -1px -1px 2px rgba(255,255,255,0.3);
+}
+
+
+/* ==========================================================
+   SEARCH BAR
+   ========================================================== */
+
+/* Input */
+.search-input {
+  background-color: #2e2e2e;
+  border: 1px solid #dcdcdc;
+  color: #f3f3e9;
+  border-radius: 8px;
+  padding: 6px 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input::placeholder {
+   color: #f3f3e9;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #c4c4c4;
+  box-shadow: 0 0 8px rgba(243, 243, 233, 0.4);
+}
+
+/* Button */
+.search-btn {
+  background-color: #2e2e2e;
+  color: #f3f3e9;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  padding: 0 18px;
+  white-space: nowrap;
+  transition: 0.2s ease;
+}
+
+.search-btn:hover {
+  color: #2e2e2e; 
+  background-color: #c4c4c4; 
+  transform: translateY(-1px);
+}
+
+.search-btn:active {
+  transform: scale(0.95);
+}
+
+/* Wrapper */
+.searchbar-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 380px;
+  
+}
+
+/* Input + btn */
+.searchbar-container {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+}
+
+/* Error */
+.search-error,
+.search-error-large {
+  color: #ff6b6b;
+  font-weight: 600;
+  margin-top: 6px;
+  padding-left: 2px;
+  text-wrap: balance;
+}
+
+.search-error-large {
+  font-size: 1.05rem;
+}
+
+
+/* ==========================================================
+   BOOK CARDS
+   ========================================================== */
+
+.fixed-card {
+  height: 400px;
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  background-color: #d7c0ad;
+  border: 2px solid #d7c0ad;
+  border-radius: 10px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.2s ease;
+}
+
+.fixed-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.3);
+}
+
+.card-selected {
+  border: 4px solid #bb2d3b !important;
+  box-shadow: 0 0 12px rgba(158, 158, 158, 0.4) !important;
+  transition: border 0.2s ease;
+}
+
+.card-content-area {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title-limit {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+   line-clamp: 1; 
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.asin-tag {
+  font-size: 0.8rem;
+  color: #f3f3e9;
+  background-color: #5c3d28;
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.bookmark-tag {
+  position: absolute;
+  top: 0;
+  right: 15px;
+  background-color: #bb2d3b;
+  color: #ffffff;
+  padding: 6px 12px 10px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 0 0 6px 6px;
+  cursor: pointer;
+  z-index: 20;
+  box-shadow: 0 3px 5px rgba(0,0,0,0.3);
+  transition: transform 0.15s ease;
+}
+
+.bookmark-tag:hover {
+  transform: translateY(-2px);
+}
+
+.bookmark-tag::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #bb2d3b;
+}
+
+.book-img-wrapper {
+  width: 100%;
+  height: 320px;
+  background-color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.book-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.4s ease;
+}
+
+.book-img-wrapper:hover .book-img {
+  transform: scale(1.12);
+}
+
+.id-book {
+  display: inline-block;
+  border: 1px solid white;
+  background-color: olivedrab;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: white;
+  font-size: 0.75rem;
+}
+
+/* ==========================================================
+   ADD COMMENT — NEO-RETRO BOOKSTORE
+   ========================================================== */
+
+
+.chalkboard .add-comment-container {
+  background-color: #f4eee9;             
+  border: 1px solid #d4a373;             
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Titolo del form */
+.chalkboard .add-comment-title {
+  font-family: "Merriweather", serif;
+  color: #6a1f2b;                        
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+/* Label */
+.chalkboard .add-comment-label {
+  font-family: "Merriweather", serif;
+  color: #3a2418;
+  font-size: 1rem;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* Input */
+.chalkboard .add-comment-input {
+  width: 100%;
+  background-color: #fdfaf7;
+  border: 2px solid #d4a373;
+  border-radius: 8px;
+  color: #3a2418;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chalkboard .add-comment-input:focus {
+  border-color: #6a1f2b;
+  box-shadow: 0 0 6px rgba(106, 31, 43, 0.3);
+  outline: none;
+}
+
+.chalkboard .add-comment-input::placeholder {
+  color: #b89c86;
+}
+
+/* Textarea */
+.chalkboard .add-comment-textarea {
+  width: 100%;
+  background-color: #fdfaf7;
+  border: 2px solid #d4a373;
+  border-radius: 8px;
+  color: #3a2418;
+  padding: 10px 12px;
+  resize: vertical;
+  margin-bottom: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chalkboard .add-comment-textarea:focus {
+  border-color: #6a1f2b;
+  box-shadow: 0 0 6px rgba(106, 31, 43, 0.3);
+  outline: none;
+}
+
+.chalkboard .add-comment-textarea::placeholder {
+  color: #b89c86;
+}
+
+/* Select rating */
+.chalkboard .add-comment-select {
+  width: 100%;
+  background-color: #fdfaf7;
+  border: 2px solid #d4a373;
+  border-radius: 8px;
+  color: #3a2418;
+  padding: 8px;
+  margin-bottom: 12px;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chalkboard .add-comment-select:focus {
+  border-color: #6a1f2b;
+  box-shadow: 0 0 6px rgba(106, 31, 43, 0.3);
+  outline: none;
+}
+
+/* Bottone INVIA */
+.chalkboard .btn-send {
+  background-color: #6a1f2b;
+  color: #f4eee9;
+  border: 2px solid #6a1f2b;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.2s ease;
+  width: 100%;
+}
+
+.chalkboard .btn-send:hover {
+  background-color: #8c2b3b;
+  border-color: #6a1f2b;
+  color: #fef9f6;
+  transform: translateY(-2px);
+}
+
+.chalkboard .btn-send:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================================
+   COMMENT AREA — TITLE (neo-retro)
+   ========================================================== */
+
+.chalkboard .comment-area-title {
+  font-family: "Merriweather", serif;
+  font-size: 1.8rem;              
+  color: #6a1f2b;                 
+  text-align: center;             
+  margin-bottom: 18px;
+  margin-top: 4px;
+  letter-spacing: 0.6px;
+}
+
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+
+.epi-footer {
+  color: #f3f3e9;
+  border-top: 4px solid #6f6f6f;
+  padding: 20px 0;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.epi-footer p {
+  margin: 6px 0;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+}
+
+
+/* ==========================================================
+   ANIMAZIONI
+   ========================================================== */
+
+@keyframes hintPulse {
+  0% { opacity: 0.6; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-3px); }
+  100% { opacity: 0.6; transform: translateY(0); }
+}

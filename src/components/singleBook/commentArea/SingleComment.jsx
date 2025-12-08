@@ -7,12 +7,12 @@ const SingleComment = ({ comment, handleDelete, handleUpdate }) => {
 
   return (
     <div className="single-comment p-2 mb-2 border rounded">
-  
+
       {isEditing ? (
         <>
           <textarea
             className="form-control mb-2"
-            rows="2"
+            rows={2}
             value={editText}
             onChange={(e) => setEditText(e.target.value)}
           />
@@ -23,10 +23,10 @@ const SingleComment = ({ comment, handleDelete, handleUpdate }) => {
             onChange={(e) => setEditRate(e.target.value)}
           >
             <option value="1">⭐ 1</option>
-            <option value="2">⭐⭐ 2</option>
-            <option value="3">⭐⭐⭐ 3</option>
-            <option value="4">⭐⭐⭐⭐ 4</option>
-            <option value="5">⭐⭐⭐⭐⭐ 5</option>
+            <option value="2">⭐ 2</option>
+            <option value="3">⭐ 3</option>
+            <option value="4">⭐ 4</option>
+            <option value="5">⭐ 5</option>
           </select>
 
           <button
@@ -36,35 +36,38 @@ const SingleComment = ({ comment, handleDelete, handleUpdate }) => {
               setIsEditing(false);
             }}
           >
-            Salva
+            Save
           </button>
 
           <button
             className="btn btn-secondary btn-sm"
-            onClick={() => setIsEditing(false)}
+            onClick={() => {
+              setEditText(comment.comment);
+              setEditRate(comment.rate);
+              setIsEditing(false);
+            }}
           >
-            Annulla
+            Cancel
           </button>
-
         </>
       ) : (
         <>
-          <strong>{comment.author || "Anonimo"}:</strong>
+          <strong>{comment.author || "Anonymous"}:</strong>
           <p className="m-0">{comment.comment}</p>
-          <p className="text-warning">Voto: {comment.rate} ⭐</p>
+          <p className="text-warning">Rate: {comment.rate} ⭐</p>
 
           <button
             className="btn btn-sm btn-outline-primary me-2"
             onClick={() => setIsEditing(true)}
           >
-            Modifica
+            Edit
           </button>
 
           <button
             className="btn btn-sm btn-outline-danger"
             onClick={() => handleDelete(comment._id)}
           >
-            Elimina
+            Delete
           </button>
         </>
       )}

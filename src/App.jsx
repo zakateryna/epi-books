@@ -1,48 +1,27 @@
-import MyNav from './components/navbar/MyNav'
-import Books from './components/books/Book'
-import Footer from './components/footer/Footer'
-import './components/footer/footer.css'
-import Welcome from "./components/allert/Welcome";
-
-import { BooksContext } from "./context/BooksContext";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { BooksProvider } from "./context/BooksContext";
-import { useContext } from "react";
+import MainLayout from "./layout/MainLayout";
+import Homepage from "./pages/Homepage";
+import BookPage from "./pages/BookPage";
+import BookDetails from "./pages/BookDetails"; 
+import "./global.css";
 
 const App = () => {
-
   return (
     <BooksProvider>
-      <AppContent />
+      <BrowserRouter>
+        <MainLayout>
+          <Routes>
+            <Route path="/" element={<Homepage />} />
+
+            <Route path="/book/:asin" element={<BookPage />} />
+
+            <Route path="/details/:asin" element={<BookDetails />} />
+          </Routes>
+        </MainLayout>
+      </BrowserRouter>
     </BooksProvider>
   );
 };
 
 export default App;
-
-
-const AppContent = () => {
-  const { theme, books, loading, error } = useContext(BooksContext);
-
-  return (
-    <div className={theme}>
-      <MyNav />
-      <Welcome />
-
-      {loading && (
-        <div className="text-center py-5 fs-4">
-          Caricamento in corso...
-        </div>
-      )}
-
-      {error && (
-        <div className="text-center py-5 text-danger fs-5">
-          {error}
-        </div>
-      )}
-
-      {!loading && !error && <Books books={books} />}
-      <Footer />
-    </div>
-  );
-};
-
